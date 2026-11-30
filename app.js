@@ -200,8 +200,13 @@ function fitPreviewScale() {
 }
 
 function updatePaperSize() {
-  const orientation = $("#orientation").value; // portrait | landscape
   const preview = $("#previewPage");
+  // 年末年始の専用レイアウトはA4縦専用（横にすると約38pxはみ出して挨拶文が切れる）。
+  // 選択値が横のまま残っていても必ず縦に戻す。
+  if (preview.dataset.layout === "nenmatsu" && $("#orientation").value !== "portrait") {
+    $("#orientation").value = "portrait";
+  }
+  const orientation = $("#orientation").value; // portrait | landscape
   preview.className = "preview-page a4-fixed " + orientation;
 
   let styleTag = document.getElementById("printPageStyle");
