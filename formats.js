@@ -218,6 +218,20 @@ const FORMATS = [
       "ご不便をおかけし申し訳ございません。何卒ご理解のほどよろしくお願いいたします。",
   },
   {
+    id: "equipment_delay_apology",
+    category: "座席・混雑対応",
+    title: "調理器具の不具合によるご提供遅れのお詫び",
+    bracket: "【",
+    heading: "お詫びとお願い",
+    fields: [
+      { key: "equipment", label: "不具合の器具（例：オーブン）", type: "text", default: "調理器具" },
+    ],
+    body:
+      GREETING +
+      "{{equipment}}の不具合により、お料理のご提供に通常よりお時間をいただいております。\n" +
+      "お待たせしてしまい申し訳ございません。何卒ご理解のほどよろしくお願いいたします。",
+  },
+  {
     id: "waiting_sheet_guide",
     category: "座席・混雑対応",
     title: "ウェイティング用紙のご案内（お席をお待ちのお客様へ）",
